@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "PixelRuler: Screen Measure & Design Spacing Tool",
+  "version": "1.0.0",
+  "description": "Measure distances, inspect element dimensions, overlay grids, place guides, and calculate spacing on any webpage. Essential tool for web designers and developers.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "tabs",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["engagement-tracker.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "PixelRuler — Measure & Inspect"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Open PixelRuler side panel"
+    },
+    "toggle-ruler": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Toggle ruler measurement mode"
+    },
+    "toggle-inspector": {
+      "suggested_key": {
+        "default": "Alt+I"
+      },
+      "description": "Toggle element inspector mode"
+    },
+    "toggle-grid": {
+      "suggested_key": {
+        "default": "Alt+G"
+      },
+      "description": "Toggle grid overlay"
+    }
+  },
+  "homepage_url": "https://ssrishabh96.github.io/chrome-extensions/privacy/pixelruler.html"
+}

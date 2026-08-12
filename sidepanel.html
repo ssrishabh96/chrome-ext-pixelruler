@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelRuler</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel" id="panel">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="header-icon">📏</span>
+        <h1 class="header-title">PixelRuler</h1>
+      </div>
+      <button class="btn-icon" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Tool Buttons -->
+    <section class="tools-bar" role="toolbar" aria-label="Measurement tools">
+      <button class="tool-btn" data-mode="ruler" title="Ruler — measure distances (Alt+R)" aria-label="Ruler mode">
+        <span class="tool-icon">📏</span>
+        <span class="tool-label">Ruler</span>
+      </button>
+      <button class="tool-btn" data-mode="inspector" title="Inspector — element dimensions (Alt+I)" aria-label="Inspector mode">
+        <span class="tool-icon">🔍</span>
+        <span class="tool-label">Inspect</span>
+      </button>
+      <button class="tool-btn" data-mode="grid" title="Grid overlay (Alt+G)" aria-label="Grid overlay">
+        <span class="tool-icon">📐</span>
+        <span class="tool-label">Grid</span>
+      </button>
+      <button class="tool-btn" data-mode="guides" title="Place guides" aria-label="Guide placement mode">
+        <span class="tool-icon">📌</span>
+        <span class="tool-label">Guides</span>
+      </button>
+      <button class="tool-btn" data-mode="spacing" title="Spacing between elements" aria-label="Spacing measurement mode">
+        <span class="tool-icon">↔️</span>
+        <span class="tool-label">Space</span>
+      </button>
+    </section>
+
+    <!-- Active Tool Hint -->
+    <div class="tool-hint" id="tool-hint" aria-live="polite">
+      Select a tool to start measuring
+    </div>
+
+    <!-- Settings Section -->
+    <details class="settings-section" id="settings-section">
+      <summary class="settings-toggle">
+        <span>⚙️ Settings</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label for="unit-select">Unit</label>
+          <select id="unit-select" class="setting-input">
+            <option value="px">px</option>
+            <option value="rem">rem</option>
+            <option value="%">%</option>
+            <option value="vw">vw</option>
+            <option value="vh">vh</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="root-font-size">Root font size</label>
+          <div class="input-with-unit">
+            <input type="number" id="root-font-size" class="setting-input" value="16" min="1" max="100">
+            <span class="unit-suffix">px</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label for="grid-spacing">Grid spacing</label>
+          <div class="input-with-unit">
+            <input type="number" id="grid-spacing" class="setting-input" value="8" min="1" max="200">
+            <span class="unit-suffix">px</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label for="grid-columns">Grid columns</label>
+          <input type="number" id="grid-columns" class="setting-input" value="12" min="0" max="48">
+        </div>
+        <div class="setting-row">
+          <label for="grid-color">Grid color</label>
+          <input type="color" id="grid-color" class="setting-color" value="#4F46E5">
+        </div>
+        <div class="setting-row">
+          <label for="guide-color">Guide color</label>
+          <input type="color" id="guide-color" class="setting-color" value="#06B6D4">
+        </div>
+        <div class="setting-row">
+          <label for="snap-toggle">Snap to grid</label>
+          <label class="toggle-switch" aria-label="Snap to grid">
+            <input type="checkbox" id="snap-toggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <!-- Element Inspector Panel -->
+    <section class="inspector-panel" id="inspector-panel" style="display: none;">
+      <h2 class="section-title">🔍 Element Info</h2>
+      <div class="inspector-body" id="inspector-body">
+        <p class="empty-state">Hover over an element to inspect it</p>
+      </div>
+    </section>
+
+    <!-- Measurements Panel -->
+    <section class="measurements-panel">
+      <div class="section-header">
+        <h2 class="section-title">📏 Measurements</h2>
+        <div class="section-actions">
+          <button class="btn-sm" id="export-btn" title="Export measurements" aria-label="Export measurements">📤</button>
+          <button class="btn-sm" id="copy-all-btn" title="Copy all" aria-label="Copy all measurements">📋</button>
+          <button class="btn-sm danger" id="clear-btn" title="Clear all" aria-label="Clear all measurements">🗑️</button>
+        </div>
+      </div>
+      <div class="measurements-list" id="measurements-list" role="list" aria-label="Measurement history">
+        <p class="empty-state" id="empty-measurements">No measurements yet. Select a tool and start measuring.</p>
+      </div>
+    </section>
+
+    <!-- Guides Panel -->
+    <section class="guides-panel" id="guides-panel">
+      <div class="section-header">
+        <h2 class="section-title">📌 Guides <span class="badge" id="guides-count">0</span></h2>
+        <button class="btn-sm danger" id="clear-guides-btn" title="Clear all guides" aria-label="Clear all guides">🗑️</button>
+      </div>
+      <div class="guides-list" id="guides-list" role="list" aria-label="Guide list">
+        <p class="empty-state" id="empty-guides">No guides placed. Use the Guides tool or right-click → Place guide.</p>
+      </div>
+    </section>
+
+    <!-- Viewport Info -->
+    <section class="viewport-section">
+      <h2 class="section-title">🖥️ Viewport</h2>
+      <div class="viewport-grid" id="viewport-info">
+        <div class="viewport-item">
+          <span class="viewport-label">Width</span>
+          <span class="viewport-value" id="vp-width">—</span>
+        </div>
+        <div class="viewport-item">
+          <span class="viewport-label">Height</span>
+          <span class="viewport-value" id="vp-height">—</span>
+        </div>
+        <div class="viewport-item">
+          <span class="viewport-label">DPR</span>
+          <span class="viewport-value" id="vp-dpr">—</span>
+        </div>
+        <div class="viewport-item">
+          <span class="viewport-label">Scroll</span>
+          <span class="viewport-value" id="vp-scroll">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <footer class="status-bar" id="status-bar">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Ready</span>
+    </footer>
+  </div>
+
+  <script src="engagement-tracker.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
